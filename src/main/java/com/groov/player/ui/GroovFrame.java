@@ -123,8 +123,8 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         super("GROOV — Music Player");
         setIconImages(AppIcon.getWindowIcons());
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        setMinimumSize(new Dimension(920, 600));
-        setSize(1060, 680);
+        setMinimumSize(new Dimension(1020, 650));
+        setSize(1240, 760);
 
         audioPlayer.setListener(this);
         buildMenuBar();
@@ -191,22 +191,23 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         ));
 
         // Left: Logo & App Name
-        JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
         brand.setOpaque(false);
-        JLabel logo = new JLabel(AppIcon.createLogoIcon(34));
+        JLabel logo = new JLabel(AppIcon.createLogoIcon(44));
         JLabel title = new JLabel("GROOV");
-        title.setFont(new Font("SansSerif", Font.BOLD, 20));
+        title.setFont(new Font("SansSerif", Font.BOLD, 24));
         title.setForeground(TEXT_DARK);
         brand.add(logo);
         brand.add(title);
 
         // Center: Search Bar
-        JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 4));
+        JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 4));
         searchPanel.setOpaque(false);
         JLabel searchLbl = new JLabel("Search:");
         searchLbl.setForeground(TEXT_DARK);
         searchField.setBackground(BG_CARD);
         searchField.setForeground(TEXT_DARK);
+        searchField.setPreferredSize(new Dimension(260, 36));
         searchField.setToolTipText("Filter songs by title, artist, format, or file name");
         JButton clearBtn = styleButton(new JButton("Clear"), BG_ACCENT_LAV);
         clearBtn.addActionListener(e -> searchField.setText(""));
@@ -236,12 +237,12 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
     }
 
     private JPanel buildSidebar() {
-        JPanel sidebar = new JPanel(new BorderLayout(0, 10));
+        JPanel sidebar = new JPanel(new BorderLayout(0, 12));
         sidebar.setBackground(BG_PANEL);
-        sidebar.setPreferredSize(new Dimension(220, 0));
+        sidebar.setPreferredSize(new Dimension(265, 0));
         sidebar.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 0, 0, 1, BORDER_SOFT),
-                BorderFactory.createEmptyBorder(12, 12, 12, 12)
+                BorderFactory.createEmptyBorder(14, 14, 14, 14)
         ));
 
         JPanel navTop = new JPanel();
@@ -249,25 +250,25 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         navTop.setLayout(new BoxLayout(navTop, BoxLayout.Y_AXIS));
 
         JLabel libLbl = new JLabel("LIBRARY");
-        libLbl.setFont(new Font("SansSerif", Font.BOLD, 11));
+        libLbl.setFont(new Font("SansSerif", Font.BOLD, 13));
         libLbl.setForeground(TEXT_MUTED);
         navTop.add(libLbl);
-        navTop.add(Box.createVerticalStrut(6));
+        navTop.add(Box.createVerticalStrut(8));
 
         styleNavButton(allSongsBtn);
         styleNavButton(recentBtn);
         navTop.add(allSongsBtn);
-        navTop.add(Box.createVerticalStrut(6));
+        navTop.add(Box.createVerticalStrut(8));
         navTop.add(recentBtn);
 
         // Playlists area
-        JPanel playlistSection = new JPanel(new BorderLayout(0, 6));
+        JPanel playlistSection = new JPanel(new BorderLayout(0, 8));
         playlistSection.setOpaque(false);
 
         JPanel plHeader = new JPanel(new BorderLayout());
         plHeader.setOpaque(false);
         JLabel plLbl = new JLabel("PLAYLISTS");
-        plLbl.setFont(new Font("SansSerif", Font.BOLD, 11));
+        plLbl.setFont(new Font("SansSerif", Font.BOLD, 13));
         plLbl.setForeground(TEXT_MUTED);
 
         JPanel plActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
@@ -290,7 +291,7 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         playlistList.setSelectionBackground(BG_ACCENT_LAV);
         playlistList.setSelectionForeground(TEXT_DARK);
         playlistList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        playlistList.setFixedCellHeight(28);
+        playlistList.setFixedCellHeight(36);
 
         playlistSection.add(plHeader, BorderLayout.NORTH);
         playlistSection.add(new JScrollPane(playlistList), BorderLayout.CENTER);
@@ -301,16 +302,16 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
     }
 
     private JPanel buildCenterTable() {
-        JPanel center = new JPanel(new BorderLayout(0, 8));
+        JPanel center = new JPanel(new BorderLayout(0, 10));
         center.setBackground(BG_MAIN);
-        center.setBorder(BorderFactory.createEmptyBorder(12, 14, 10, 14));
+        center.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
 
         JPanel topBar = new JPanel(new BorderLayout());
         topBar.setOpaque(false);
-        viewHeading.setFont(new Font("SansSerif", Font.BOLD, 18));
+        viewHeading.setFont(new Font("SansSerif", Font.BOLD, 22));
         viewHeading.setForeground(TEXT_DARK);
 
-        JPanel rowButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        JPanel rowButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         rowButtons.setOpaque(false);
         JButton playRowBtn = styleButton(new JButton("Play"), BG_ACCENT_MINT);
         playRowBtn.setForeground(Color.WHITE);
@@ -326,7 +327,7 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         topBar.add(viewHeading, BorderLayout.WEST);
         topBar.add(rowButtons, BorderLayout.EAST);
 
-        songTable.setRowHeight(28);
+        songTable.setRowHeight(38);
         songTable.setBackground(BG_CARD);
         songTable.setForeground(TEXT_DARK);
         songTable.setGridColor(BORDER_SOFT);
@@ -336,9 +337,10 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         songTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         songTable.getTableHeader().setBackground(BG_PANEL);
         songTable.getTableHeader().setForeground(TEXT_DARK);
-        songTable.getColumnModel().getColumn(0).setMaxWidth(45);
-        songTable.getColumnModel().getColumn(3).setMaxWidth(75);
-        songTable.getColumnModel().getColumn(4).setMaxWidth(85);
+        songTable.getTableHeader().setPreferredSize(new Dimension(0, 36));
+        songTable.getColumnModel().getColumn(0).setMaxWidth(55);
+        songTable.getColumnModel().getColumn(3).setMaxWidth(95);
+        songTable.getColumnModel().getColumn(4).setMaxWidth(105);
 
         JScrollPane scroll = new JScrollPane(songTable);
         scroll.setBorder(BorderFactory.createLineBorder(BORDER_SOFT));
@@ -347,7 +349,7 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
 
         JLabel hint = new JLabel("Tip: Double-click any song to play, or drag & drop WAV/MP3 files onto the table.");
         hint.setForeground(TEXT_MUTED);
-        hint.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        hint.setFont(new Font("SansSerif", Font.PLAIN, 13));
 
         center.add(topBar, BorderLayout.NORTH);
         center.add(scroll, BorderLayout.CENTER);
@@ -356,31 +358,33 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
     }
 
     private JPanel buildBottomControls() {
-        JPanel dock = new JPanel(new BorderLayout(0, 6));
+        JPanel dock = new JPanel(new BorderLayout(0, 8));
         dock.setBackground(BG_PANEL);
         dock.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, BORDER_SOFT),
-                BorderFactory.createEmptyBorder(10, 16, 8, 16)
+                BorderFactory.createEmptyBorder(12, 18, 10, 18)
         ));
 
         // Now Playing info + Progress Slider
-        JPanel topRow = new JPanel(new BorderLayout(12, 4));
+        JPanel topRow = new JPanel(new BorderLayout(14, 6));
         topRow.setOpaque(false);
 
         JPanel infoBox = new JPanel();
         infoBox.setOpaque(false);
         infoBox.setLayout(new BoxLayout(infoBox, BoxLayout.Y_AXIS));
-        nowPlayingTitle.setFont(new Font("SansSerif", Font.BOLD, 14));
+        nowPlayingTitle.setFont(new Font("SansSerif", Font.BOLD, 17));
         nowPlayingTitle.setForeground(TEXT_DARK);
-        nowPlayingDetails.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        nowPlayingDetails.setFont(new Font("SansSerif", Font.PLAIN, 14));
         nowPlayingDetails.setForeground(TEXT_MUTED);
         infoBox.add(nowPlayingTitle);
         infoBox.add(nowPlayingDetails);
 
         progressSlider.setOpaque(false);
         progressSlider.setEnabled(false);
+        progressSlider.setPreferredSize(new Dimension(300, 30));
         timeLabel.setForeground(TEXT_DARK);
-        timeLabel.setPreferredSize(new Dimension(105, 20));
+        timeLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        timeLabel.setPreferredSize(new Dimension(130, 24));
         timeLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
         topRow.add(infoBox, BorderLayout.WEST);
@@ -388,17 +392,17 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         topRow.add(timeLabel, BorderLayout.EAST);
 
         // Transport + Volume row
-        JPanel controlsRow = new JPanel(new BorderLayout(12, 0));
+        JPanel controlsRow = new JPanel(new BorderLayout(14, 0));
         controlsRow.setOpaque(false);
 
-        JPanel transport = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
+        JPanel transport = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
         transport.setOpaque(false);
 
         styleButton(shuffleBtn, BG_ACCENT_LAV);
         JButton prevBtn = styleButton(new JButton("Previous"), BG_ACCENT_LAV);
         styleButton(playPauseBtn, BG_ACCENT_MINT);
         playPauseBtn.setForeground(Color.WHITE);
-        playPauseBtn.setPreferredSize(new Dimension(92, 32));
+        playPauseBtn.setPreferredSize(new Dimension(110, 40));
         JButton stopBtn = styleButton(new JButton("Stop"), BG_ACCENT_LAV);
         JButton nextBtn = styleButton(new JButton("Next"), BG_ACCENT_LAV);
         styleButton(repeatBtn, BG_ACCENT_LAV);
@@ -417,14 +421,14 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         transport.add(nextBtn);
         transport.add(repeatBtn);
 
-        JPanel volumePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 2));
+        JPanel volumePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
         volumePanel.setOpaque(false);
         JLabel volTitle = new JLabel("Volume:");
         volTitle.setForeground(TEXT_DARK);
         volumeSlider.setOpaque(false);
-        volumeSlider.setPreferredSize(new Dimension(110, 22));
+        volumeSlider.setPreferredSize(new Dimension(140, 28));
         volumeLabel.setForeground(TEXT_DARK);
-        volumeLabel.setPreferredSize(new Dimension(38, 20));
+        volumeLabel.setPreferredSize(new Dimension(48, 24));
         volumePanel.add(volTitle);
         volumePanel.add(volumeSlider);
         volumePanel.add(volumeLabel);
@@ -433,7 +437,7 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         controlsRow.add(volumePanel, BorderLayout.EAST);
 
         statusLabel.setForeground(TEXT_MUTED);
-        statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 13));
 
         JPanel stack = new JPanel(new BorderLayout(0, 6));
         stack.setOpaque(false);
@@ -1007,7 +1011,7 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         btn.setFocusPainted(false);
         btn.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(BORDER_SOFT),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+                BorderFactory.createEmptyBorder(8, 14, 8, 14)
         ));
         return btn;
     }
@@ -1019,19 +1023,19 @@ public class GroovFrame extends JFrame implements SimpleAudioPlayer.Listener {
         btn.setFocusPainted(false);
         btn.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(BORDER_SOFT),
-                BorderFactory.createEmptyBorder(2, 6, 2, 6)
+                BorderFactory.createEmptyBorder(4, 9, 4, 9)
         ));
         return btn;
     }
 
     private static void styleNavButton(JButton btn) {
         btn.setHorizontalAlignment(SwingConstants.LEFT);
-        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         btn.setForeground(TEXT_DARK);
         btn.setFocusPainted(false);
         btn.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(BORDER_SOFT),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)
         ));
     }
 }
