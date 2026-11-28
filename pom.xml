@@ -3,13 +3,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.cadence</groupId>
-    <artifactId>cadence-music-player</artifactId>
+    <groupId>com.groov</groupId>
+    <artifactId>groov-music-player</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>GROOV Music Player</name>
-    <description>Desktop Music Player built with Java Swing and Java Sound API</description>
+    <description>Desktop Music Player built with Java 21, Swing, and Java Sound API</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -18,28 +18,13 @@
     </properties>
 
     <dependencies>
-        <!-- Modern Swing Look and Feel -->
-        <dependency>
-            <groupId>com.formdev</groupId>
-            <artifactId>flatlaf</artifactId>
-            <version>3.5.4</version>
-        </dependency>
-
-        <!-- MP3 SPI (enables javax.sound.sampled to decode MP3 streams) -->
+        <!-- Enables javax.sound.sampled to play MP3 alongside WAV, AIFF, and AU -->
         <dependency>
             <groupId>com.googlecode.soundlibs</groupId>
             <artifactId>mp3spi</artifactId>
             <version>1.9.5.4</version>
         </dependency>
 
-        <!-- MP3 ID3 tag & duration / album art reader -->
-        <dependency>
-            <groupId>com.mpatric</groupId>
-            <artifactId>mp3agic</artifactId>
-            <version>0.9.1</version>
-        </dependency>
-
-        <!-- JUnit 5 for automated unit & audio tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -65,7 +50,6 @@
                 <version>3.5.2</version>
             </plugin>
 
-            <!-- Copy all runtime dependencies alongside the main jar for jpackage -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
@@ -92,7 +76,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.cadence.player.Main</mainClass>
+                            <mainClass>com.groov.player.Main</mainClass>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>libs/</classpathPrefix>
                         </manifest>
